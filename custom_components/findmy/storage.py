@@ -60,6 +60,8 @@ class RuntimeStorage:
         self.local_status: dict[str, tuple[int, datetime]] = {}
         # Signal strength of accessories that are currently heard locally.
         self.local_rssi: dict[str, int | None] = {}
+        # Do not open competing Bluetooth connections for repeated ring requests.
+        self.rings_in_progress: set[str] = set()
 
         self._hass: HomeAssistant = hass
         # When each Apple account last fetched, kept across restarts. Loaded in async_setup,

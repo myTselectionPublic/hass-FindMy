@@ -216,6 +216,7 @@ class FakeBluetooth:
         monkeypatch.setattr(bluetooth, "async_register_callback", self._register)
         monkeypatch.setattr(bluetooth, "async_discovered_service_info", self._discovered)
         monkeypatch.setattr(bluetooth, "async_last_service_info", self._last)
+        monkeypatch.setattr(bluetooth, "async_ble_device_from_address", self._device)
         monkeypatch.setattr(bluetooth, "MONOTONIC_TIME", self.clock.monotonic)
 
     @staticmethod
@@ -262,6 +263,12 @@ class FakeBluetooth:
             return None
         return info
 
+    def _device(
+        self, hass: HomeAssistant, address: str, connectable: bool = True
+    ) -> BLEDevice | None:
+        info = self._last(hass, address, connectable)
+        return info.device if info is not None else None
+
     def advertise(
         self,
         address: str,
@@ -271,6 +278,7 @@ class FakeBluetooth:
         rssi: int = -60,
         source: str = "AA:BB:CC:DD:EE:FF",
         notify: bool = True,
+        connectable: bool = False,
     ) -> BluetoothServiceInfoBleak:
         """Receive an advertisement now.
 
@@ -284,6 +292,7 @@ class FakeBluetooth:
             service_data=service_data,
             rssi=rssi,
             source=source,
+            connectable=connectable,
         )
         self.history[info.address] = info
         if notify:

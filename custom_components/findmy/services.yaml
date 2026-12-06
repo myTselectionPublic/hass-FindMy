@@ -1,3 +1,20 @@
+ring:
+  name: Ring accessory (experimental)
+  description: >-
+    Attempts to play a sound over local Bluetooth using FindMy.py's experimental command.
+    Select a loaded rolling-key accessory that Home Assistant has detected locally.
+    Requires a nearby Bluetooth adapter or active proxy; passive proxies cannot ring.
+    May fail when the owner's Apple devices are nearby. A completed request does not
+    confirm that sound played. Does not send a command through iCloud.
+  fields:
+    config_entry_id:
+      name: Accessory
+      description: Select the accessory entry, not an Apple account.
+      required: true
+      selector:
+        config_entry:
+          integration: findmy
+
 delete_devices:
   name: Delete FindMy devices
   description: >-

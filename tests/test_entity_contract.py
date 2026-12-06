@@ -204,6 +204,18 @@ def _device_entities(
         ),
     }
     if local:
+        entities[f"button.{platform_id}_ring_experimental"] = (
+            f"{unique_id}_ring",
+            unique_id,
+            "Ring (experimental)",
+            "identify",
+            None,
+            None,
+            None,
+            None,
+            True,
+            {"friendly_name", "device_class", "icon"},
+        )
         entities[f"binary_sensor.{platform_id}_bluetooth_presence"] = (
             f"{unique_id}_present",
             unique_id,

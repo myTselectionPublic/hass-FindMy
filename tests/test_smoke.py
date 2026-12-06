@@ -23,7 +23,7 @@ from .conftest import AccessoryFactory, AccountFactory, KeyPairFactory
 PACKAGE = "custom_components.findmy"
 PACKAGE_DIR = Path(__file__).parents[1] / "custom_components" / "findmy"
 # Modules that import homeassistant.components.bluetooth, directly or through presence.py.
-BLUETOOTH_MODULES = {"binary_sensor", "device_tracker", "presence", "sensor"}
+BLUETOOTH_MODULES = {"binary_sensor", "button", "device_tracker", "presence", "ring", "sensor"}
 
 
 def _module_params() -> list[object]:

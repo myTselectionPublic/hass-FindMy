@@ -125,6 +125,41 @@ See [setup, session handling and rollback](docs/EXPERIMENTAL_MACOS.md) before en
 **Use experimental macOS Anisette backend** in the account's advanced options.
 This backend has not been verified against Apple by this fork.
 
+## Experimental ring action
+
+Each imported derived rolling-key accessory has a **Ring (experimental)** button on
+its Home Assistant device page. You can also add this button entity to a dashboard
+or press it with `button.press` in an automation. Accounts, static-key tags and
+pre-generated-key accessories do not get a ring button. The button is unavailable
+until a recent connectable Bluetooth detection exists; availability is refreshed on
+local matches and every 30 seconds. It indicates reachability, not verified sound support.
+
+In **Developer tools > Actions**, choose **FindMy: Ring accessory (experimental)**
+(`findmy.ring`) and select the imported rolling-key accessory. You can use the same
+action in an automation:
+
+```yaml
+action: findmy.ring
+data:
+  config_entry_id: YOUR_ACCESSORY_CONFIG_ENTRY_ID
+```
+
+This adapts the Bluetooth sound command from [FindMy.py PR #211](https://github.com/malmeloo/FindMy.py/pull/211).
+The upstream change is still a draft, and this action has not been verified on physical hardware.
+Home Assistant must have matched the accessory locally since startup and received a
+connectable advertisement for its matched address within the last 60 seconds.
+Use a nearby Bluetooth adapter or an ESPHome proxy with active connections enabled;
+passive reception alone is insufficient. No Apple account or internet access is required
+after the accessory has been imported.
+
+The command uses the non-owner Bluetooth control point. It may be unavailable or rejected
+while the AirTag is near its owner's Apple devices; encrypted owner-mode ringing is not
+implemented. Other accessories and AirTag generations may behave differently.
+A completed action only means that the Bluetooth write completed, not that sound played.
+Connection/write attempts time out after 20 seconds, followed by up to 5 seconds for cleanup.
+Repeated requests for the same accessory are rejected while one is in progress.
+This action cannot ring an AirTag remotely through Apple's Find My network.
+
 ## Debug logs
 
 "Enable debug logging" covers the integration and the FindMy.py library. The credentials of a

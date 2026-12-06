@@ -1,9 +1,4 @@
-"""FindMy service registrations - bulk management helpers.
-
-Only `findmy.delete_devices` lives here.  It removes device config entries in
-bulk and is deliberately hard to call by accident: admin-only, a mandatory
-`filter` and an explicit `confirm`.  Account entries are never touched.
-"""
+"""FindMy service registrations for device management and experimental ringing."""
 
 from __future__ import annotations
 
@@ -25,6 +20,9 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 SERVICE_DELETE_DEVICES = "delete_devices"
+SERVICE_RING = "ring"
+
+RING_SCHEMA = vol.Schema({vol.Required("config_entry_id"): cv.string})
 
 # Entry types as stored in `entry.data["type"]`.
 _TYPE_STATIC = "device_static"
@@ -102,8 +100,18 @@ async def _async_delete_devices(call: ServiceCall) -> ServiceResponse:
     return response
 
 
+async def _async_ring(call: ServiceCall) -> None:
+    # Keep Bluetooth and runtime storage imports out of service registration's import cycle.
+    from .ring import async_ring  # noqa: PLC0415
+
+    await async_ring(call.hass, cast("str", call.data["config_entry_id"]))
+
+
 def async_register(hass: HomeAssistant) -> None:
     """Register all services once - idempotent."""
+    if not hass.services.has_service(DOMAIN, SERVICE_RING):
+        hass.services.async_register(DOMAIN, SERVICE_RING, _async_ring, schema=RING_SCHEMA)
+
     if hass.services.has_service(DOMAIN, SERVICE_DELETE_DEVICES):
         return
 
