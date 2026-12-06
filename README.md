@@ -17,7 +17,9 @@ been fixed so far, and what is still open, is listed in [docs/STATUS.md](docs/ST
 2. Enable the integration. You must add at least two 'devices': one Apple Account and one tracker device.
    1. When adding an account, you will need to specify an anisette server. You can use a public one, but it
       might start throwing errors after a while, so private servers are preferred. Google is your friend.
-3. Enjoy!
+3. It emulates Apple's macOS ADI daemon instead of the Android libraries used by the default integrated provider. An example CoreADI.x86_64 can be downloaded from https://sharebin.eu/files/CoreADI.x86_64, as shared in malmeloo/Anisette.py#6 To be stored in `/config/.storage/findmy/CoreADI.x86_64` Under Advanced options, enable Use experimental macOS Anisette backend and leave Remote Anisette URL empty.
+4. Also added option to fetch the devices listed in icloud keychain
+
 
 ## Getting your device keys
 
